@@ -1,0 +1,10 @@
+vendor,product,category,official_usd_month,api_input_per_1m_usd,api_output_per_1m_usd,key_engineering_metric,reference_url
+OpenAI,"ChatGPT Plus (GPT-6.3 Astra + GPT-Live-1.2)",subscription,20,,,Full-duplex video + shared Chat/Codex 5h pool,https://suzhe.ai/en/gpt-live-1-2
+OpenAI,"ChatGPT Pro 10X / 20X",subscription,200,,,Terminal-Bench 4.1 67.3% + 24h Persistent + Skydive,https://suzhe.ai/en/gpt-6-3-astra
+Google,"Gemini Helium API (Standard)",api,,1.50,7.50,"1M multimodal context; >40% fewer default thinking output tokens",https://suzhe.ai/en/gemini-helium
+Google,"Gemini Helium API (Batch/Flex)",api,,0.75,3.75,"50% batch discount for offline pipelines",https://suzhe.ai/en/gemini-helium
+Google,"Gemini 3.8 Flash API (2027-01-01)",api,,1.50,7.50,"Scheduled 2x rate hike effective Jan 1 2027",https://suzhe.ai/en/gemini-api-price-2027
+Google,"Google AI Ultra / Veo 3 45K (Flow AI)",video,249.99,,,"45,000 monthly Flow AI video credits",https://suzhe.ai/en/veo3-google-flow
+Anthropic,"Claude Pro / Max 5X-20X",subscription,100,,,"Capped spend for multi-file Claude Code CLI sessions",https://suzhe.ai/en/codex-vs-claude-code-cursor
+xAI / Cursor,"Grok Build (The X Subscription Premium)",coding,30,,,"4-in-1 bundle combining Cursor + Grok Build",https://suzhe.ai/en/grok-build-cursor
+GitHub / Codeium,"Copilot Pro / Windsurf Pro",coding,15,,,"$10-$39/mo hybrid inline autocomplete + PR agent",https://suzhe.ai/en/cursor-vs-windsurf-vs-copilot

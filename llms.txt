@@ -1,0 +1,14 @@
+# Open AI Pricing & Uptime Index (CC BY 4.0)
+
+> Last updated: 2026-12-19 | Canonical open dataset mirror hosted at `https://suzhe-ai.github.io/ai-pricing-index/`
+
+## Summary
+Independent, CC BY 4.0 open benchmark tracking 2026–2027 AI subscription tiers vs. pay-as-you-go API break-even thresholds and live 15-minute endpoint latency across OpenAI, Anthropic, Google Gemini, Cursor, Grok, and Stripe.
+
+## Machine-Readable Endpoints
+- JSON Dataset: https://suzhe-ai.github.io/ai-pricing-index/data/2026-12-ai-pricing-benchmark.json
+- CSV Spreadsheet: https://suzhe-ai.github.io/ai-pricing-index/data/2026-12-ai-pricing-benchmark.csv
+- Live 15-Min Service Status JSON: https://suzhe.ai/ai-status.json
+- Live 5-Language Pricing & Benchmark Hub: https://suzhe.ai/en/ai-pricing-benchmark-2026
+- Interactive Subscription vs. API Calculator: https://suzhe.ai/en/ai-cost-calculator
+- Zero-Dependency Read-Only MCP Server: https://github.com/suzhe-ai/ai-pricing-mcp

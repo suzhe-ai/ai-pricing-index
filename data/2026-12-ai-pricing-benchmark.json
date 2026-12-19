@@ -1,0 +1,86 @@
+{
+  "dataset": "Open AI Pricing & Uptime Benchmark Index",
+  "version": "2026-12-19",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "canonical_source": "https://suzhe.ai/en/ai-pricing-benchmark-2026",
+  "live_status_endpoint": "https://suzhe.ai/ai-status.json",
+  "mcp_server": "https://github.com/suzhe-ai/ai-pricing-mcp",
+  "records": [
+    {
+      "vendor": "OpenAI",
+      "product": "ChatGPT Plus (GPT-6.3 Astra + GPT-Live-1.2)",
+      "category": "subscription",
+      "official_usd_month": 20,
+      "api_unit": "Shared Chat/Work/Codex 5h pool + full-duplex video",
+      "break_even_note": "Outperforms raw API above ~150K daily mixed tokens or any daily full-duplex GPT-Live-1.2 video session",
+      "reference_guide": "https://suzhe.ai/en/gpt-live-1-2"
+    },
+    {
+      "vendor": "OpenAI",
+      "product": "ChatGPT Pro 10X / 20X (Codex Persistent + Skydive)",
+      "category": "subscription",
+      "official_usd_month": 200,
+      "api_unit": "High-capacity shared pool + 10h/wk Skydive (Pro 20X)",
+      "break_even_note": "At 120 daily coding tasks (~42.8M tokens/mo), raw API exceeds $232/mo; fixed pool saves 50%+ on long-horizon refactors",
+      "reference_guide": "https://suzhe.ai/en/gpt-6-3-astra"
+    },
+    {
+      "vendor": "Google",
+      "product": "Gemini Helium API (Standard)",
+      "category": "api",
+      "official_usd_month": null,
+      "api_input_per_1m_usd": 1.50,
+      "api_output_per_1m_usd": 7.50,
+      "api_unit": "1M multimodal context; >40% fewer default thinking output tokens vs Hydrogen",
+      "break_even_note": "Flex/Batch tier cuts cost 50% to $0.75 input / $3.75 output per 1M tokens",
+      "reference_guide": "https://suzhe.ai/en/gemini-helium"
+    },
+    {
+      "vendor": "Google",
+      "product": "Gemini 3.8 Flash API (2027-01-01 Rate)",
+      "category": "api",
+      "official_usd_month": null,
+      "api_input_per_1m_usd": 1.50,
+      "api_output_per_1m_usd": 7.50,
+      "api_unit": "Scheduled 2x increase effective Jan 1, 2027",
+      "break_even_note": "Teams running high-volume background pipelines should migrate to Gemini Helium Batch ($0.75/$3.75)",
+      "reference_guide": "https://suzhe.ai/en/gemini-api-price-2027"
+    },
+    {
+      "vendor": "Google",
+      "product": "Google AI Ultra / Veo 3 45K (Flow AI)",
+      "category": "video",
+      "official_usd_month": 249.99,
+      "api_unit": "45,000 monthly Flow AI video credits",
+      "break_even_note": "High-volume 1080p AI video teams reduce per-clip cost dramatically vs pay-per-generation APIs",
+      "reference_guide": "https://suzhe.ai/en/veo3-google-flow"
+    },
+    {
+      "vendor": "Anthropic",
+      "product": "Claude Pro / Max 5X–20X (Claude Code)",
+      "category": "subscription",
+      "official_usd_month": 100,
+      "api_unit": "Multi-file Claude Code CLI & long-context refactors",
+      "break_even_note": "Heavy Claude Code users exceed $100 API spend within 5-7 days; Max subscription caps variance",
+      "reference_guide": "https://suzhe.ai/en/codex-vs-claude-code-cursor"
+    },
+    {
+      "vendor": "xAI / Cursor",
+      "product": "The X Subscription Premium (Grok Build + Cursor Bundle)",
+      "category": "coding",
+      "official_usd_month": 30,
+      "api_unit": "4-in-1 bundle combining Grok Build, Cursor integration & X Premium",
+      "break_even_note": "Consolidates standalone IDE + chat subscription overlap for solo developers",
+      "reference_guide": "https://suzhe.ai/en/grok-build-cursor"
+    },
+    {
+      "vendor": "GitHub / Codeium",
+      "product": "GitHub Copilot Pro vs Windsurf Pro",
+      "category": "coding",
+      "official_usd_month": 15,
+      "api_unit": "Inline tab autocomplete + agentic PR workflows ($10-$39/mo)",
+      "break_even_note": "Optimal hybrid stack: low-cost IDE autocomplete paired with capped CLI subscription for multi-file tasks",
+      "reference_guide": "https://suzhe.ai/en/cursor-vs-windsurf-vs-copilot"
+    }
+  ]
+}
