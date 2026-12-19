@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="msvalidate.01" content="AF6DAA3E4FF143AD957E57E4B949A0F9" />
   <title>Open AI Pricing &amp; Uptime Index (Dec 2026–2027 · CC BY 4.0 Dataset)</title>
   <meta name="description" content="Independent CC BY 4.0 open dataset comparing 2026–2027 AI subscriptions vs. pay-as-you-go API break-even thresholds (GPT-Live-1.2, GPT-6.3 Astra, Gemini Helium, Claude Max, Cursor, Grok Build, Veo 3 45K) with live 15-minute endpoint status telemetry." />
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
@@ -255,11 +256,13 @@ cd ai-pricing-mcp &amp;&amp; node bin/server.mjs</pre>
         if(!Array.isArray(list)||!list.length)return;
         var grid=document.getElementById("statusGrid");
         if(!grid)return;
+        var ts=String(d.generatedAtCst||d.generatedAtUtc||d.updated_at||d.checked_at||"live").replace(/</g,"&lt;");
         grid.innerHTML=list.slice(0,6).map(function(s){
-          var ok=s.ok!==false&&s.status!=="down";
-          var ms=s.latency_ms||s.ms||s.ttfb_ms||"";
+          var ok=s.ok!==false&&s.status!=="down"&&s.status!=="outage"&&s.status!=="degraded";
+          var ms=s.latencyMs!=null?s.latencyMs:(s.latency_ms||s.ms||s.ttfb_ms||"");
+          var up=typeof s.uptimePct==="number"?(s.uptimePct.toFixed(1)+"% uptime · "):"";
           var name=String(s.name||s.id||"Service").replace(/</g,"&lt;");
-          return '<div class="st-card"><div class="st-head"><span>'+name+'</span><span class="st-badge'+(ok?'':' is-warn')+'"><span class="st-dot"></span>'+(ok?'Operational':'Degraded')+'</span></div><div class="st-meta">'+(ms?(ms+' ms · '):'')+'Updated '+(d.updated_at||d.checked_at||'live')+'</div></div>';
+          return '<div class="st-card"><div class="st-head"><span>'+name+'</span><span class="st-badge'+(ok?'':' is-warn')+'"><span class="st-dot"></span>'+(ok?'Operational':'Degraded')+'</span></div><div class="st-meta">'+(ms!==''?(ms+' ms · '):'')+up+'Updated '+ts+'</div></div>';
         }).join("");
       }).catch(function(){});
     })();
