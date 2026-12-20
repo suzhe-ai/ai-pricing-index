@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>GPT-6.3 Astra 272K Cliff, Claude 5 21.74% Cache Breakeven &amp; Gemini 3.8 Flash 2027 Hike Math</title>
+  <meta name="description" content="Reproducible December 20, 2026 API billing math tables: OpenAI GPT-6.3 Astra 272K 2x context cliff, Anthropic Claude 5 / Fable 5.2 1.25x cache write 21.74% breakeven &amp; 1.1x US inference_geo, and Google Gemini 3.8 Flash 2027-01-01 2x hike vs Gemini 4 Helium Batch (-40% output). CC BY 4.0 dataset + zero-auth remote MCP." />
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+  <link rel="canonical" href="https://suzhe-ai.github.io/ai-pricing-index/docs/context-cliff-and-cache-math.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AI API Context Cliff &amp; Prompt Cache Math (272K · 21.74% · Jan 1 2027)" />
+  <meta property="og:description" content="Exact reproducible formulas and 15-model CC BY 4.0 tables for GPT-6.3 Astra 272K 2x cliff, Claude 5 21.74% prompt cache breakeven, 1.1x US geo, and Gemini 3.8 Flash 2027 hike vs Gemini 4 Helium Batch." />
+  <meta property="og:url" content="https://suzhe-ai.github.io/ai-pricing-index/docs/context-cliff-and-cache-math.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"GPT-6.3 Astra 272K Context Cliff, Claude 5 21.74% Cache Breakeven & Gemini 3.8 Flash 2027 Hike Math","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Organization","name":"SuZhe AI Open Benchmarks","url":"https://suzhe.ai/en/ai-api-pricing"},"license":"https://creativecommons.org/licenses/by/4.0/","mainEntityOfPage":"https://suzhe-ai.github.io/ai-pricing-index/docs/context-cliff-and-cache-math.html","isPartOf":{"@type":"Dataset","name":"Open AI Pricing & Uptime Benchmark Index (Dec 2026–2027)","url":"https://suzhe-ai.github.io/ai-pricing-index/"},"about":["GPT-6.3 Astra 272K context cliff","Claude 5 prompt caching 21.74% breakeven","Anthropic 1.1x US inference_geo","Gemini 3.8 Flash 2027-01-01 2x price increase","Gemini 4 Helium Batch -40% output tokens"],"sameAs":["https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4","https://suzhe.ai/en/ai-context-window-calculator","https://suzhe.ai/en/ai-api-pricing","https://suzhe.ai/mcp"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happens when GPT-6.3 Astra input exceeds 272,000 tokens?","acceptedAnswer":{"@type":"Answer","text":"Exceeding 272,000 input tokens on GPT-6.3 Astra triggers a 2x step cliff across the entire request: standard rates of $8.00 input, $0.40 cached read, and $40.00 output per 1M tokens double to $16.00 input, $0.80 cached read, and $80.00 output per 1M tokens. Adding just 1,000 tokens from 272K to 273K raises a single uncached 4K-output call from $2.336 to $4.688 (+100.7%)."}},{"@type":"Question","name":"What is the exact prompt cache breakeven hit rate for Claude 5 (Sonnet 5.5, Opus 5.5, Fable 5.2)?","acceptedAnswer":{"@type":"Answer","text":"Because Anthropic bills cache writes at 1.25x base input and cache reads at 0.10x base input, the effective input multiplier is M(h) = 1.25 - 1.15h. Solving 1.25 - 1.15h = 1.00 yields an exact breakeven hit rate of 5/23 = 21.7391% (21.74%). Below 21.74%, enabling prompt caching costs more than uncached calls."}},{"@type":"Question","name":"How much does migrating from Gemini 3.8 Flash (Jan 1, 2027 rate) to Gemini 4 Helium Batch save?","acceptedAnswer":{"@type":"Answer","text":"On January 1, 2027, Gemini 3.8 Flash doubles from $0.75/$3.75 to $1.50/$7.50 per 1M tokens. Migrating async workloads to Gemini 4 Helium Batch ($0.75/$3.75 per 1M tokens plus a 0.60x effective output token reduction) cuts monthly bills by 61.1% to 65.8% compared to post-Jan-1 Gemini 3.8 Flash."}}]}</script>
+  <style>
+    :root{--bg:#ffffff;--canvas:#f5f5f7;--ink:#1d1d1f;--ink-2:#424245;--muted:#6e6e73;--line:#e8e8ed;--line-strong:#d2d2d7;--blue:#0071e3;--blue-h:#0077ed;--ok:#1d7d38;--ok-bg:#edf7f0;--warn:#b64400;--warn-bg:#fff4ed;--danger:#c41e3a;--danger-bg:#fef0f2;--mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",sans-serif}
+    *{box-sizing:border-box}
+    html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+    body{margin:0;font:400 15.5px/1.65 var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+    a{color:var(--blue);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(0,0,0,.07)}
+    .nav-in{max-width:1080px;margin:0 auto;padding:0 22px;height:54px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--ink);letter-spacing:-.015em;white-space:nowrap}
+    .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(0,113,227,.16)}
+    .nav-links{display:flex;align-items:center;gap:16px;font-size:13.5px;overflow-x:auto}
+    .nav-links a{color:var(--muted);white-space:nowrap}
+    .nav-links a:hover{color:var(--ink);text-decoration:none}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+    .hero{padding:52px 0 38px}
+    .crumb{font-size:13px;color:var(--muted);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:980px;background:var(--canvas);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:16px}
+    h1{margin:0 0 14px;font-size:clamp(28px,4.1vw,42px);line-height:1.13;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+    .lead{margin:0 0 24px;font-size:17px;line-height:1.6;color:var(--muted);max-width:820px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 18px;border-radius:980px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;transition:all .16s ease}
+    .btn-primary{background:var(--blue);color:#fff}
+    .btn-primary:hover{background:var(--blue-h);text-decoration:none}
+    .btn-ghost{background:var(--canvas);color:var(--ink);border-color:var(--line)}
+    .btn-ghost:hover{background:#e8e8ed;text-decoration:none}
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+    .kpi{background:var(--canvas);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+    .kpi-label{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.035em;margin-bottom:6px}
+    .kpi-val{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--ink);line-height:1.2}
+    .kpi-sub{font-size:12.5px;color:var(--muted);margin-top:5px}
+    .band{padding:46px 0;border-top:1px solid var(--line)}
+    .band-alt{background:var(--canvas)}
+    h2{margin:0 0 8px;font-size:clamp(21px,2.8vw,27px);letter-spacing:-.02em;line-height:1.25}
+    .sub{margin:0 0 20px;color:var(--muted);font-size:15px;max-width:840px}
+    .formula-box{background:#1d1d1f;color:#f5f5f7;border-radius:16px;padding:18px 22px;font-family:var(--mono);font-size:13.5px;line-height:1.7;margin:0 0 22px;overflow-x:auto}
+    .formula-box strong{color:#64d2ff;font-weight:600}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:18px}
+    table{width:100%;border-collapse:collapse;font-size:13.8px;min-width:740px}
+    th,td{padding:13px 15px;text-align:left;border-bottom:1px solid #f0f0f3;vertical-align:middle}
+    th{background:#fafafa;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.025em}
+    tr:last-child td{border-bottom:none}
+    .num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+    .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+    .row-hi{background:#f7fbff}
+    .row-danger{background:#fff8f9}
+    .row-ok{background:#f4fbf6}
+    .pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:980px;font-size:12px;font-weight:600;white-space:nowrap}
+    .pill-ok{background:var(--ok-bg);color:var(--ok)}
+    .pill-warn{background:var(--warn-bg);color:var(--warn)}
+    .pill-danger{background:var(--danger-bg);color:var(--danger)}
+    .pill-neutral{background:var(--canvas);color:var(--ink-2);border:1px solid var(--line)}
+    .callout{background:#fff;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:14px;padding:15px 18px;margin-top:16px;font-size:14px;color:var(--ink-2)}
+    .calc-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:start}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+    .field{margin-bottom:16px}
+    .field:last-child{margin-bottom:0}
+    .field-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;font-weight:600;margin-bottom:6px}
+    input[type="range"]{width:100%;accent-color:var(--blue);cursor:pointer}
+    .toggle-row{display:flex;align-items:center;gap:10px;padding-top:6px;font-size:14px;font-weight:500;cursor:pointer}
+    .toggle-row input{width:17px;height:17px;accent-color:var(--blue)}
+    .res-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;gap:12px}
+    .res-row:last-child{border-bottom:none}
+    .flag-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .link-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+    .lcard{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink);transition:border-color .15s ease,transform .15s ease}
+    .lcard:hover{border-color:var(--blue);transform:translateY(-1px);text-decoration:none}
+    .lcard-title{font-weight:600;font-size:14.5px;color:var(--ink)}
+    .lcard-sub{font-size:13px;color:var(--muted);line-height:1.45}
+    .lcard-url{font-family:var(--mono);font-size:11.5px;color:var(--blue);margin-top:auto;padding-top:4px;word-break:break-all}
+    pre{background:#1d1d1f;color:#f5f5f7;border-radius:14px;padding:16px 18px;overflow-x:auto;font-family:var(--mono);font-size:12.8px;line-height:1.55;margin:14px 0 0}
+    footer{padding:36px 0 54px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+    .foot-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:12px}
+    @media (max-width:880px){.kpi-grid,.link-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.calc-grid{grid-template-columns:1fr}}
+    @media (max-width:560px){.wrap,.nav-in{padding:0 16px}.hero{padding:34px 0 26px}.kpi-grid,.link-cards{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-in">
+      <a class="brand" href="../"><span class="brand-dot" aria-hidden="true"></span><span>Open AI Pricing Index</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#cliff">272K Cliff</a>
+        <a href="#cache">21.74% Breakeven</a>
+        <a href="#flash2027">Jan 2027 Flash</a>
+        <a href="#matrix15">15-Model Matrix</a>
+        <a href="#sandbox">Verify Math</a>
+        <a href="https://suzhe.ai/en/ai-context-window-calculator">Live Calculator ↗</a>
+        <a href="https://suzhe.ai/mcp">Remote MCP ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="crumb"><a href="../">Open AI Pricing Index</a><span>/</span><span>Context Cliff &amp; Prompt Cache Math</span></div>
+        <div class="eyebrow">CC BY 4.0 Reproducible Math · Pricing Revision 2026-12-20 · MCP v1.4.0</div>
+        <h1>GPT-6.3 Astra 272K Cliff, Claude 5 21.74% Cache Breakeven &amp; Gemini 3.8 Flash 2027 Hike</h1>
+        <p class="lead">Auditable token-billing mechanics across all 15 flagship December 2026 API models. Every formula below matches our open JSON/CSV dataset and zero-auth remote Streamable HTTP MCP tool <code>calculate_context_cache_roi</code> at <a href="https://suzhe.ai/mcp">suzhe.ai/mcp</a>.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://suzhe.ai/en/ai-context-window-calculator">Open Interactive Context Calculator ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4">Claude 5 vs GPT-6 vs Gemini 4 ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/en/ai-api-pricing">Full 2026–2027 API Pricing ↗</a>
+          <a class="btn btn-ghost" href="../data/2026-12-ai-pricing-benchmark.json">Raw JSON (15 Models)</a>
+          <a class="btn btn-ghost" href="../data/2026-12-20-api-models-15.csv" download>15-Model CSV</a>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">GPT-6.3 Astra Cliff</div><div class="kpi-val">&gt;272K → 2×</div><div class="kpi-sub">$8/$40 jumps to $16/$80 per 1M across the entire call</div></div>
+          <div class="kpi"><div class="kpi-label">Claude 5 Cache Breakeven</div><div class="kpi-val">21.74%</div><div class="kpi-sub">Exact 5/23 hit rate (1.25× write vs 0.10× read)</div></div>
+          <div class="kpi"><div class="kpi-label">Anthropic US Geo</div><div class="kpi-val">1.10×</div><div class="kpi-sub">Optional US-only inference_geo (+10% on all tokens)</div></div>
+          <div class="kpi"><div class="kpi-label">Helium Batch vs 2027 Flash</div><div class="kpi-val">-61% to -66%</div><div class="kpi-sub">Flash doubles 2027-01-01; Helium cuts output -40%</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="cliff">
+      <div class="wrap">
+        <h2>1. OpenAI GPT-6.3 Astra 272K Context Cliff (2× Step Multiplier)</h2>
+        <p class="sub">When a single GPT-6.3 Astra request crosses <code>272,000</code> input tokens, the multiplier doubles from <code>1.0×</code> (<code>$8.00</code> input / <code>$0.40</code> cached read / <code>$40.00</code> output per 1M) to <code>2.0×</code> (<code>$16.00</code> / <code>$0.80</code> / <code>$80.00</code>) for the entire request, not just the marginal tokens above 272K.</p>
+        <div class="formula-box">
+          <strong>cliff_mult</strong> = 2.0 if avg_input_tokens &gt; 272,000 else 1.0<br />
+          <strong>Uncached 30d Bill</strong> = (in_M × $8.00 + out_M × $40.00) × cliff_mult<br />
+          <strong>Cached 30d Bill (hit = h)</strong> = (in_M × ((1 − h) × $8.00 + h × $0.40) + out_M × $40.00) × cliff_mult
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Input Tokens / Call</th>
+                <th>Tier Status</th>
+                <th class="num">Effective Rates (In / Cache / Out)</th>
+                <th class="num">Per-Call (Uncached)</th>
+                <th class="num">30d Uncached (30 calls/d)</th>
+                <th class="num">30d @ 60% Cache Hit</th>
+                <th>Flat-Rate Alternative</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">250,000</td>
+                <td><span class="pill pill-ok">1.0× Standard</span></td>
+                <td class="num">$8.00 / $0.40 / $40.00</td>
+                <td class="num">$2.160</td>
+                <td class="num">$1,944.00</td>
+                <td class="num">$918.00</td>
+                <td>ChatGPT Pro 50X ($500/mo)</td>
+              </tr>
+              <tr class="row-hi">
+                <td class="mono"><strong>272,000</strong></td>
+                <td><span class="pill pill-warn">1.0× Exact Ceiling</span></td>
+                <td class="num">$8.00 / $0.40 / $40.00</td>
+                <td class="num">$2.336</td>
+                <td class="num">$2,102.40</td>
+                <td class="num">$986.11</td>
+                <td>Compact below 240K safety margin</td>
+              </tr>
+              <tr class="row-danger">
+                <td class="mono"><strong>273,000</strong> (+0.37%)</td>
+                <td><span class="pill pill-danger">2.0× Cliff Triggered</span></td>
+                <td class="num">$16.00 / $0.80 / $80.00</td>
+                <td class="num">$4.688</td>
+                <td class="num"><strong>$4,219.20</strong> (+$2,116.80)</td>
+                <td class="num"><strong>$1,978.42</strong> (+$992.31)</td>
+                <td>Immediate +100.7% bill shock</td>
+              </tr>
+              <tr class="row-danger">
+                <td class="mono">400,000</td>
+                <td><span class="pill pill-danger">2.0× Over-Cliff</span></td>
+                <td class="num">$16.00 / $0.80 / $80.00</td>
+                <td class="num">$6.720</td>
+                <td class="num">$6,048.00</td>
+                <td class="num">$2,764.80</td>
+                <td>Pro 50X ($500) or Gemini 4 Helium</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">Assumption: 30 calls/day (900 calls/month) with 4,000 output tokens per call. Interactive stress-testing is available in the <a href="https://suzhe.ai/en/ai-context-window-calculator">SuZhe AI Context Window Calculator</a> and full architectural comparison at <a href="https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4">Claude 5 vs GPT-6 vs Gemini 4</a>.</div>
+      </div>
+    </section>
+
+    <section class="band" id="cache">
+      <div class="wrap">
+        <h2>2. Anthropic Claude 5 Prompt Cache 21.74% Breakeven &amp; 1.1× US <code>inference_geo</code></h2>
+        <p class="sub">Across <strong>Claude Fable 5.2 (Mythos 5.2)</strong>, <strong>Claude Opus 5.5</strong>, <strong>Claude Sonnet 5.5</strong>, and <strong>Claude Haiku 5.5</strong>, 5-minute prompt cache writes carry a <code>1.25×</code> input surcharge while cache reads bill at <code>0.10×</code>. Turning on caching for low-reuse workloads actively loses money until the hit rate crosses <code>5/23 = 21.7391%</code>.</p>
+        <div class="formula-box">
+          <strong>Effective Input Multiplier M(h)</strong> = (1 − h) × 1.25 + h × 0.10 = 1.25 − 1.15h<br />
+          <strong>Exact Breakeven (M(h*) = 1.00)</strong> ⇒ h* = 0.25 / 1.15 = <strong>5/23 ≈ 21.7391% (21.74%)</strong><br />
+          <strong>US-Only inference_geo = true</strong> ⇒ total token bill × <strong>1.10</strong> (requires h ≥ <strong>29.64%</strong> to beat an uncached Global baseline)
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cache Hit Rate (h)</th>
+                <th class="num">Effective Input Mult</th>
+                <th>ROI Verdict</th>
+                <th class="num">Sonnet 5.5 Global / US 1.1×</th>
+                <th class="num">Opus 5.5 Global / US 1.1×</th>
+                <th class="num">Fable 5.2 Global / US 1.1×</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-danger">
+                <td class="mono">0.00%</td>
+                <td class="num">1.2500× (+25.0%)</td>
+                <td><span class="pill pill-danger">Negative ROI — Disable</span></td>
+                <td class="num">$250.00 / $275.00</td>
+                <td class="num">$500.00 / $550.00</td>
+                <td class="num">$1,000.00 / $1,100.00</td>
+              </tr>
+              <tr class="row-danger">
+                <td class="mono">10.00%</td>
+                <td class="num">1.1350× (+13.5%)</td>
+                <td><span class="pill pill-danger">Negative ROI — Disable</span></td>
+                <td class="num">$227.00 / $249.70</td>
+                <td class="num">$454.00 / $499.40</td>
+                <td class="num">$908.00 / $998.80</td>
+              </tr>
+              <tr class="row-danger">
+                <td class="mono">20.00%</td>
+                <td class="num">1.0200× (+2.0%)</td>
+                <td><span class="pill pill-danger">Negative ROI — Disable</span></td>
+                <td class="num">$204.00 / $224.40</td>
+                <td class="num">$408.00 / $448.80</td>
+                <td class="num">$816.00 / $897.60</td>
+              </tr>
+              <tr class="row-hi">
+                <td class="mono"><strong>21.74% (5/23)</strong></td>
+                <td class="num"><strong>1.0000× (0.0%)</strong></td>
+                <td><span class="pill pill-warn">Exact Breakeven</span></td>
+                <td class="num"><strong>$200.00</strong> / $220.00</td>
+                <td class="num"><strong>$400.00</strong> / $440.00</td>
+                <td class="num"><strong>$800.00</strong> / $880.00</td>
+              </tr>
+              <tr class="row-ok">
+                <td class="mono">40.00%</td>
+                <td class="num">0.7900× (-21.0%)</td>
+                <td><span class="pill pill-ok">Positive Cache ROI</span></td>
+                <td class="num">$158.00 / $173.80</td>
+                <td class="num">$316.00 / $347.60</td>
+                <td class="num">$632.00 / $695.20</td>
+              </tr>
+              <tr class="row-ok">
+                <td class="mono">60.00%</td>
+                <td class="num">0.5600× (-44.0%)</td>
+                <td><span class="pill pill-ok">Positive Cache ROI</span></td>
+                <td class="num">$112.00 / $123.20</td>
+                <td class="num">$224.00 / $246.40</td>
+                <td class="num">$448.00 / $492.80</td>
+              </tr>
+              <tr class="row-ok">
+                <td class="mono">80.00%</td>
+                <td class="num">0.3300× (-67.0%)</td>
+                <td><span class="pill pill-ok">High Cache Efficiency</span></td>
+                <td class="num">$66.00 / $72.60</td>
+                <td class="num">$132.00 / $145.20</td>
+                <td class="num">$264.00 / $290.40</td>
+              </tr>
+              <tr class="row-ok">
+                <td class="mono">95.00%</td>
+                <td class="num">0.1575× (-84.25%)</td>
+                <td><span class="pill pill-ok">Max Cache Efficiency</span></td>
+                <td class="num">$31.50 / $34.65</td>
+                <td class="num">$63.00 / $69.30</td>
+                <td class="num">$126.00 / $138.60</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">Normalized per <strong>100M monthly input tokens</strong> (input-only cost; uncached global baselines: Sonnet 5.5 <code>$200</code>, Opus 5.5 <code>$400</code>, Fable 5.2 <code>$800</code>). Base output rates ($10 / $20 / $40 per 1M) also scale by <code>1.10×</code> when <code>us_geo_only=true</code>.</div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="flash2027">
+      <div class="wrap">
+        <h2>3. Gemini 3.8 Flash (2027-01-01 2× Hike) vs. Gemini 4 Helium Standard &amp; Batch</h2>
+        <p class="sub">On <strong>January 1, 2027</strong>, Google's <strong>Gemini 3.8 Flash</strong> doubles from <code>$0.75/$3.75</code> to <code>$1.50/$7.50</code> per 1M tokens. Meanwhile, <strong>Gemini 4 Helium</strong> produces <strong>40% fewer default thinking output tokens</strong> (<code>output_reduction_factor = 0.60</code>), and its <strong>Flex / Batch</strong> tier cuts rates 50% to <code>$0.75/$3.75</code> — delivering <strong>61.1%–65.8% savings</strong> versus post-Jan-1 Flash.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Monthly Async Workload</th>
+                <th class="num">Flash 3.8 (Dec 2026)</th>
+                <th class="num">Flash 3.8 (From 2027-01-01)</th>
+                <th class="num">Helium Std (-40% Out)</th>
+                <th class="num">Helium Batch (50% Off + -40% Out)</th>
+                <th class="num">Savings vs 2027 Flash</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Small Batch</strong> · 100M in / 25M raw out</td>
+                <td class="num">$168.75</td>
+                <td class="num"><strong>$337.50</strong></td>
+                <td class="num">$262.50</td>
+                <td class="num"><strong>$131.25</strong></td>
+                <td class="num"><span class="pill pill-ok">-$206.25/mo (-61.1%)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Code Audit</strong> · 500M in / 125M raw out</td>
+                <td class="num">$843.75</td>
+                <td class="num"><strong>$1,687.50</strong></td>
+                <td class="num">$1,312.50</td>
+                <td class="num"><strong>$656.25</strong></td>
+                <td class="num"><span class="pill pill-ok">-$1,031.25/mo (-61.1%)</span></td>
+              </tr>
+              <tr class="row-ok">
+                <td><strong>Heavy Reasoning</strong> · 200M in / 150M raw out</td>
+                <td class="num">$712.50</td>
+                <td class="num"><strong>$1,425.00</strong></td>
+                <td class="num">$975.00</td>
+                <td class="num"><strong>$487.50</strong></td>
+                <td class="num"><span class="pill pill-ok">-$937.50/mo (-65.8%)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Enterprise ETL</strong> · 1,000M in / 250M raw out</td>
+                <td class="num">$1,687.50</td>
+                <td class="num"><strong>$3,375.00</strong></td>
+                <td class="num">$2,625.00</td>
+                <td class="num"><strong>$1,312.50</strong></td>
+                <td class="num"><span class="pill pill-ok">-$2,062.50/mo (-61.1%)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="matrix15">
+      <div class="wrap">
+        <h2>4. Complete 15-Model December 20, 2026 API Pricing Matrix (CC BY 4.0)</h2>
+        <p class="sub">All 15 active models tracked in <a href="../data/2026-12-ai-pricing-benchmark.json"><code>2026-12-ai-pricing-benchmark.json</code></a>, <a href="../data/2026-12-20-api-models-15.csv"><code>2026-12-20-api-models-15.csv</code></a>, and <a href="https://suzhe.ai/en/ai-api-pricing">suzhe.ai/en/ai-api-pricing</a>.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Vendor</th>
+                <th>Model</th>
+                <th class="num">Input / 1M</th>
+                <th class="num">Cached Read</th>
+                <th class="num">Write Mult</th>
+                <th class="num">Output / 1M</th>
+                <th class="num">Cliff / Over-Cliff</th>
+                <th class="num">US Geo</th>
+                <th class="num">Out Factor</th>
+                <th>Jan 1, 2027 Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-danger"><td><strong>OpenAI</strong></td><td>GPT-6.3 Astra</td><td class="num">$8.00</td><td class="num">$0.40</td><td class="num">1.00×</td><td class="num">$40.00</td><td class="num">272K → $16/$80</td><td class="num">1.00×</td><td class="num">1.00×</td><td>—</td></tr>
+              <tr><td><strong>OpenAI</strong></td><td>GPT-6.2 Sol</td><td class="num">$2.00</td><td class="num">$0.10</td><td class="num">1.00×</td><td class="num">$10.00</td><td class="num">—</td><td class="num">1.00×</td><td class="num">1.00×</td><td>—</td></tr>
+              <tr><td><strong>OpenAI</strong></td><td>GPT-6.1 Terra</td><td class="num">$1.00</td><td class="num">$0.10</td><td class="num">1.00×</td><td class="num">$5.00</td><td class="num">—</td><td class="num">1.00×</td><td class="num">1.00×</td><td>—</td></tr>
+              <tr><td><strong>OpenAI</strong></td><td>GPT-6 Luna</td><td class="num">$0.10</td><td class="num">$0.01</td><td class="num">1.00×</td><td class="num">$0.50</td><td class="num">—</td><td class="num">1.00×</td><td class="num">1.00×</td><td>—</td></tr>
+              <tr><td><strong>OpenAI</strong></td><td>GPT-Live-1.2</td><td class="num">$5.00</td><td class="num">$0.50</td><td class="num">1.00×</td><td class="num">$20.00</td><td class="num">—</td><td class="num">1.00×</td><td class="num">1.00×</td><td>—</td></tr>
+              <tr><td><strong>Anthropic</strong></td><td>Claude Fable 5.2 (Mythos 5.2)</td><td class="num">$8.00</td><td class="num">$0.80</td><td class="num">1.25×</td><td class="num">$40.00</td><td class="num">—</td><td class="num">1.10×</td><td class="num">1.00×</td><td>—</td></tr>
+              <tr><td><strong>Anthropic</strong></td><td>Claude Opus 5.5</td><td class="num">$4.00</td><td class="num">$0.40</td><td class="num">1.25×</td><td class="num">$20.00</td><td class="num">—</td><td class="num">1.10×</td><td class="num">1.00×</td><td>—</td></tr>
+              <tr><td><strong>Anthropic</strong></td><td>Claude Sonnet 5.5</td><td class="num">$2.00</td><td class="num">$0.20</td><td class="num">1.25×</td><td class="num">$10.00</td><td class="num">—</td><td class="num">1.10×</td><td class="num">1.00×</td><td>—</td></tr>
+              <tr><td><strong>Anthropic</strong></td><td>Claude Haiku 5.5</td><td class="num">$0.10</td><td class="num">$0.01</td><td class="num">1.25×</td><td class="num">$0.50</td><td class="num">—</td><td class="num">1.10×</td><td class="num">1.00×</td><td>—</td></tr>
+              <tr><td><strong>Google</strong></td><td>Gemini 4 Carbon</td><td class="num">$4.00</td><td class="num">$0.40</td><td class="num">1.00×</td><td class="num">$20.00</td><td class="num">—</td><td class="num">1.00×</td><td class="num">1.00×</td><td>—</td></tr>
+              <tr><td><strong>Google</strong></td><td>Gemini 4 Neon</td><td class="num">$3.00</td><td class="num">$0.30</td><td class="num">1.00×</td><td class="num">$15.00</td><td class="num">—</td><td class="num">1.00×</td><td class="num">1.00×</td><td>—</td></tr>
+              <tr class="row-ok"><td><strong>Google</strong></td><td>Gemini 4 Helium (Standard)</td><td class="num">$1.50</td><td class="num">$0.15</td><td class="num">1.00×</td><td class="num">$7.50</td><td class="num">—</td><td class="num">1.00×</td><td class="num">0.60×</td><td>—</td></tr>
+              <tr class="row-ok"><td><strong>Google</strong></td><td>Gemini 4 Helium (Flex / Batch)</td><td class="num">$0.75</td><td class="num">$0.075</td><td class="num">1.00×</td><td class="num">$3.75</td><td class="num">—</td><td class="num">1.00×</td><td class="num">0.60×</td><td>—</td></tr>
+              <tr class="row-hi"><td><strong>Google</strong></td><td>Gemini 3.8 Flash</td><td class="num">$0.75</td><td class="num">$0.075</td><td class="num">1.00×</td><td class="num">$3.75</td><td class="num">—</td><td class="num">1.00×</td><td class="num">1.00×</td><td><span class="pill pill-warn">$1.50/$7.50 (2×)</span></td></tr>
+              <tr><td><strong>xAI</strong></td><td>Grok Build API</td><td class="num">$3.00</td><td class="num">$0.30</td><td class="num">1.00×</td><td class="num">$15.00</td><td class="num">—</td><td class="num">1.00×</td><td class="num">1.00×</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="sandbox">
+      <div class="wrap">
+        <h2>5. Reproducible Verification Sandbox &amp; Remote MCP Parity</h2>
+        <p class="sub">Test the exact equations implemented by <code>calculate_context_cache_roi</code> on our free, zero-auth Streamable HTTP endpoint <a href="https://suzhe.ai/mcp">https://suzhe.ai/mcp</a>.</p>
+        <div class="calc-grid">
+          <div class="panel">
+            <div class="field">
+              <div class="field-head"><label for="inTok">Average Input Tokens / Call</label><span class="mono" id="vIn">280,000</span></div>
+              <input id="inTok" type="range" min="10000" max="500000" step="2000" value="280000" />
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="outTok">Average Raw Output Tokens / Call</label><span class="mono" id="vOut">4,000</span></div>
+              <input id="outTok" type="range" min="500" max="20000" step="500" value="4000" />
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="callsDay">Daily API Calls (×30 days)</label><span class="mono" id="vCalls">30 / day</span></div>
+              <input id="callsDay" type="range" min="5" max="300" step="5" value="30" />
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="hitPct">Prompt Cache Hit Rate (%)</label><span class="mono" id="vHit">18%</span></div>
+              <input id="hitPct" type="range" min="0" max="95" step="1" value="18" />
+            </div>
+            <label class="toggle-row"><input id="usGeo" type="checkbox" /><span>Apply Anthropic 1.1× US-only <code>inference_geo</code></span></label>
+          </div>
+          <div class="panel">
+            <div class="flag-list" id="flagList"></div>
+            <div class="res-row"><span>GPT-6.3 Astra (with cache)</span><strong class="mono" id="rAstra">$0.00</strong></div>
+            <div class="res-row"><span>Claude Fable 5.2 (with cache)</span><strong class="mono" id="rFable">$0.00</strong></div>
+            <div class="res-row"><span>Claude Opus 5.5 (with cache)</span><strong class="mono" id="rOpus">$0.00</strong></div>
+            <div class="res-row"><span>Claude Sonnet 5.5 (with cache)</span><strong class="mono" id="rSonnet">$0.00</strong></div>
+            <div class="res-row"><span>Gemini 4 Helium Standard (-40% out)</span><strong class="mono" id="rHelStd">$0.00</strong></div>
+            <div class="res-row"><span>Gemini 4 Helium Batch (50% off + -40% out)</span><strong class="mono" id="rHelBatch">$0.00</strong></div>
+            <div class="res-row"><span>Gemini 3.8 Flash (Dec 2026 → Jan 1, 2027)</span><strong class="mono" id="rFlash">$0.00 → $0.00</strong></div>
+          </div>
+        </div>
+
+        <pre>curl -sS https://suzhe.ai/mcp -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"calculate_context_cache_roi","arguments":{"avg_input_tokens":280000,"avg_output_tokens":4000,"daily_calls":30,"cache_hit_rate":0.18,"us_geo_only":false}}}'</pre>
+
+        <div class="link-cards">
+          <a class="lcard" href="https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4">
+            <span class="lcard-title">Claude 5 vs GPT-6 vs Gemini 4 ↗</span>
+            <span class="lcard-sub">Full multi-vendor benchmark, latency, and subscription break-even analysis.</span>
+            <span class="lcard-url">suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4</span>
+          </a>
+          <a class="lcard" href="https://suzhe.ai/en/ai-context-window-calculator">
+            <span class="lcard-title">AI Context Window Calculator ↗</span>
+            <span class="lcard-sub">Interactive 272K cliff, 21.74% cache ROI &amp; flat-rate vs API planner.</span>
+            <span class="lcard-url">suzhe.ai/en/ai-context-window-calculator</span>
+          </a>
+          <a class="lcard" href="https://suzhe.ai/en/ai-api-pricing">
+            <span class="lcard-title">2026–2027 AI API Pricing Matrix ↗</span>
+            <span class="lcard-sub">Live 5-language pricing table across OpenAI, Anthropic, Google &amp; xAI.</span>
+            <span class="lcard-url">suzhe.ai/en/ai-api-pricing</span>
+          </a>
+          <a class="lcard" href="https://suzhe.ai/mcp">
+            <span class="lcard-title">Zero-Auth Remote HTTP MCP ↗</span>
+            <span class="lcard-sub">Free read-only Streamable HTTP v1.4.0 endpoint with 5 tools &amp; 23 errors.</span>
+            <span class="lcard-url">suzhe.ai/mcp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-links">
+        <a href="../">← Index Home</a>
+        <a href="../data/2026-12-ai-pricing-benchmark.json">JSON Dataset</a>
+        <a href="../data/2026-12-ai-pricing-benchmark.csv">Full CSV</a>
+        <a href="../data/2026-12-20-api-models-15.csv">15-Model CSV</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4">Claude 5 vs GPT-6 vs Gemini 4</a>
+        <a href="https://suzhe.ai/en/ai-context-window-calculator">Context Calculator</a>
+        <a href="https://suzhe.ai/en/ai-api-pricing">AI API Pricing</a>
+        <a href="https://suzhe.ai/mcp">Remote MCP v1.4.0</a>
+        <a href="https://suzhe.ai/.well-known/mcp/server-card.json">MCP Server Card</a>
+        <a href="https://suzhe.ai/.well-known/glama.json">Glama Metadata</a>
+        <a href="https://github.com/suzhe-ai/ai-pricing-mcp">GitHub MCP Server</a>
+      </div>
+      <p>Licensed under CC BY 4.0. Independent open benchmark; all product trademarks belong to their respective owners.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var inEl=document.getElementById("inTok");
+      var outEl=document.getElementById("outTok");
+      var callsEl=document.getElementById("callsDay");
+      var hitEl=document.getElementById("hitPct");
+      var geoEl=document.getElementById("usGeo");
+      function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+      function update(){
+        var avgIn=Number(inEl.value);
+        var avgOut=Number(outEl.value);
+        var calls=Number(callsEl.value);
+        var h=Number(hitEl.value)/100;
+        var geo=geoEl.checked?1.1:1.0;
+        document.getElementById("vIn").textContent=avgIn.toLocaleString("en-US");
+        document.getElementById("vOut").textContent=avgOut.toLocaleString("en-US");
+        document.getElementById("vCalls").textContent=calls+" / day";
+        document.getElementById("vHit").textContent=hitEl.value+"%";
+        var mCalls=calls*30;
+        var inM=(avgIn*mCalls)/1e6;
+        var outM=(avgOut*mCalls)/1e6;
+        var cliff=avgIn>272000;
+        var aMult=cliff?2.0:1.0;
+        var astra=(inM*((1-h)*8+h*0.4)+outM*40)*aMult;
+        var cInMult=(1-h)*1.25+h*0.10;
+        var negRoi=h<(0.25/1.15);
+        var fable=(inM*8*cInMult+outM*40)*geo;
+        var opus=(inM*4*cInMult+outM*20)*geo;
+        var sonnet=(inM*2*cInMult+outM*10)*geo;
+        var helOutM=outM*0.60;
+        var helStd=inM*((1-h)*1.50+h*0.15)+helOutM*7.50;
+        var helBatch=inM*((1-h)*0.75+h*0.075)+helOutM*3.75;
+        var fl26=inM*((1-h)*0.75+h*0.075)+outM*3.75;
+        var fl27=inM*((1-h)*1.50+h*0.15)+outM*7.50;
+        document.getElementById("rAstra").textContent=fmt(astra)+(cliff?" (2× cliff)":"");
+        document.getElementById("rFable").textContent=fmt(fable);
+        document.getElementById("rOpus").textContent=fmt(opus);
+        document.getElementById("rSonnet").textContent=fmt(sonnet);
+        document.getElementById("rHelStd").textContent=fmt(helStd);
+        document.getElementById("rHelBatch").textContent=fmt(helBatch);
+        document.getElementById("rFlash").textContent=fmt(fl26)+" → "+fmt(fl27);
+        var flags=[];
+        flags.push(cliff?'<span class="pill pill-danger">GPT-6.3 Astra 272K Cliff: 2.0× Active</span>':'<span class="pill pill-ok">GPT-6.3 Astra: Below 272K (1.0×)</span>');
+        flags.push(negRoi?'<span class="pill pill-danger">Claude Cache Negative ROI ('+cInMult.toFixed(3)+'× &gt; 1.00×)</span>':'<span class="pill pill-ok">Claude Cache Positive ROI ('+cInMult.toFixed(3)+'×)</span>');
+        if(geo>1){flags.push('<span class="pill pill-warn">Anthropic US Geo: 1.10× Applied</span>');}
+        document.getElementById("flagList").innerHTML=flags.join("");
+      }
+      [inEl,outEl,callsEl,hitEl,geoEl].forEach(function(el){el.addEventListener("input",update);el.addEventListener("change",update);});
+      update();
+    })();
+  </script>
+</body>
+</html>

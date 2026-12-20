@@ -1,0 +1,16 @@
+id,vendor,model,input_per_1m,cached_read_per_1m,cache_write_multiplier,output_per_1m,context_cliff_tokens,over_cliff_input,over_cliff_output,us_geo_multiplier,output_reduction_factor,jan1_2027_rate,reference_url
+gpt-6.3-astra,OpenAI,GPT-6.3 Astra,8.00,0.40,1.00,40.00,272000,16.00,80.00,1.00,1.00,,https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4
+gpt-6.2-sol,OpenAI,GPT-6.2 Sol,2.00,0.10,1.00,10.00,,,,1.00,1.00,,https://suzhe.ai/en/ai-api-pricing
+gpt-6.1-terra,OpenAI,GPT-6.1 Terra,1.00,0.10,1.00,5.00,,,,1.00,1.00,,https://suzhe.ai/en/ai-api-pricing
+gpt-6-luna,OpenAI,GPT-6 Luna,0.10,0.01,1.00,0.50,,,,1.00,1.00,,https://suzhe.ai/en/ai-api-pricing
+gpt-live-1.2,OpenAI,GPT-Live-1.2,5.00,0.50,1.00,20.00,,,,1.00,1.00,,https://suzhe.ai/en/gpt-live-1-2
+claude-fable-5.2,Anthropic,Claude Fable 5.2 (Mythos 5.2),8.00,0.80,1.25,40.00,,,,1.10,1.00,,https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4
+claude-opus-5.5,Anthropic,Claude Opus 5.5,4.00,0.40,1.25,20.00,,,,1.10,1.00,,https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4
+claude-sonnet-5.5,Anthropic,Claude Sonnet 5.5,2.00,0.20,1.25,10.00,,,,1.10,1.00,,https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4
+claude-haiku-5.5,Anthropic,Claude Haiku 5.5,0.10,0.01,1.25,0.50,,,,1.10,1.00,,https://suzhe.ai/en/ai-api-pricing
+gemini-4-carbon,Google,Gemini 4 Carbon,4.00,0.40,1.00,20.00,,,,1.00,1.00,,https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4
+gemini-4-neon,Google,Gemini 4 Neon,3.00,0.30,1.00,15.00,,,,1.00,1.00,,https://suzhe.ai/en/ai-api-pricing
+gemini-helium-std,Google,Gemini 4 Helium (Standard),1.50,0.15,1.00,7.50,,,,1.00,0.60,,https://suzhe.ai/en/gemini-helium
+gemini-helium-batch,Google,Gemini 4 Helium (Flex / Batch),0.75,0.075,1.00,3.75,,,,1.00,0.60,,https://suzhe.ai/en/gemini-helium
+gemini-3.8-flash,Google,Gemini 3.8 Flash,0.75,0.075,1.00,3.75,,,,1.00,1.00,"$1.50/$7.50 (2x on 2027-01-01)",https://suzhe.ai/en/gemini-api-price-2027
+grok-build-api,xAI,Grok Build API,3.00,0.30,1.00,15.00,,,,1.00,1.00,,https://suzhe.ai/en/grok-build-cursor
