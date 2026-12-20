@@ -3,16 +3,25 @@
 > Last updated: 2026-12-20 | Canonical open dataset mirror hosted at `https://suzhe-ai.github.io/ai-pricing-index/`
 
 ## Summary
-Independent, CC BY 4.0 open benchmark tracking 2026–2027 AI subscription tiers vs. pay-as-you-go API break-even thresholds (including OpenAI ChatGPT Plus, ChatGPT Pro 10X/20X, ChatGPT Pro 50X for heavy multi-agent Codex Persistent & Skydive workloads at $500/mo, Google Gemini Helium, Gemini 3.8 Flash 2027, Veo 3 45K, Anthropic Claude Max, xAI/Cursor Grok Build, and Copilot/Windsurf) alongside live 15-minute endpoint latency across OpenAI, Anthropic, Google Gemini, Cursor, Grok, and Stripe.
+Independent, CC BY 4.0 open benchmark tracking 2026–2027 AI subscription tiers vs. pay-as-you-go API break-even thresholds (including OpenAI ChatGPT Plus, ChatGPT Pro 10X/20X, ChatGPT Pro 50X for heavy multi-agent Codex Persistent & Skydive workloads at $500/mo, Google Gemini Helium, Gemini 3.8 Flash 2027, Google AI Ultra / Veo 3 45K, Anthropic Claude Max, xAI/Cursor Grok Build, and Copilot/Windsurf) alongside live 15-minute endpoint latency across OpenAI, Anthropic, Google Gemini, Cursor, Grok, and Stripe.
 
-## Machine-Readable Endpoints
+## Machine-Readable Endpoints & Verified 5-Property Mesh
 - JSON Dataset: https://suzhe-ai.github.io/ai-pricing-index/data/2026-12-ai-pricing-benchmark.json
 - CSV Spreadsheet: https://suzhe-ai.github.io/ai-pricing-index/data/2026-12-ai-pricing-benchmark.csv
 - Live 15-Min Service Status JSON: https://suzhe.ai/ai-status.json
-- Zero-Install Remote MCP Endpoint (Streamable HTTP, Read-Only): https://suzhe.ai/mcp
-- Official MCP Registry (`io.github.suzhe-ai/ai-pricing-mcp`): https://registry.modelcontextprotocol.io/v0/servers?search=suzhe
+- Zero-Install Remote MCP Endpoint (Streamable HTTP, Read-Only, v1.3.0): https://suzhe.ai/mcp
+- Official MCP Registry (`io.github.suzhe-ai/ai-pricing-mcp` v1.3.0): https://registry.modelcontextprotocol.io/v0/servers?search=suzhe
 - ReadTheDocs API & MCP Documentation: https://suzhe-ai-docs.readthedocs.io/en/latest/
-- Live 5-Language Pricing & Benchmark Hub: https://suzhe.ai/en/ai-pricing-benchmark-2026
-- ChatGPT Pro 50X Benchmark Guide: https://suzhe.ai/en/chatgpt-pro-50x
-- Interactive Subscription vs. API Calculator: https://suzhe.ai/en/ai-cost-calculator
-- Open-Source MIT MCP Server Repository: https://github.com/suzhe-ai/ai-pricing-mcp
+- Main Portal (`suzhe.ai`):
+  - Interactive AI Plan Finder: https://suzhe.ai/en/ai-plan-finder
+  - 2026 AI API Pricing Matrix: https://suzhe.ai/en/ai-api-pricing
+  - ChatGPT Pro 50X vs Gemini Ultra Comparison: https://suzhe.ai/en/chatgpt-pro-50x-vs-gemini-ultra
+  - ChatGPT Pro 50X Benchmark Guide: https://suzhe.ai/en/chatgpt-pro-50x
+  - Live 5-Language Pricing & Benchmark Hub: https://suzhe.ai/en/ai-pricing-benchmark-2026
+  - Interactive Subscription vs. API Calculator: https://suzhe.ai/en/ai-cost-calculator
+  - Multi-Model Token Counter: https://suzhe.ai/en/token-counter
+  - Live 15-Minute Service Status Radar: https://suzhe.ai/en/ai-status
+- Companion Satellite #1 (Dev Setup & Troubleshooting Guide): https://suzhe-ai.github.io/ai-dev-setup-guide/
+- Companion Satellite #3 (Chinese Billing & 10-Error Hub): https://suzhe-ai.github.io/ai-subscription-billing-guide/
+- Open-Source MIT MCP Server Repository (`v1.3.0`): https://github.com/suzhe-ai/ai-pricing-mcp
+- Zero-Dependency Python CLI & SDK (`v1.0.0`): https://github.com/suzhe-ai/suzhe-ai-pricing
