@@ -1,10 +1,13 @@
 {
   "dataset": "Open AI Pricing & Uptime Benchmark Index",
-  "version": "2026-12-19",
+  "version": "2026-12-20",
   "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
   "canonical_source": "https://suzhe.ai/en/ai-pricing-benchmark-2026",
   "live_status_endpoint": "https://suzhe.ai/ai-status.json",
   "mcp_server": "https://github.com/suzhe-ai/ai-pricing-mcp",
+  "remote_mcp_endpoint": "https://suzhe.ai/mcp",
+  "official_mcp_registry": "https://registry.modelcontextprotocol.io/v0/servers?search=suzhe",
+  "documentation": "https://suzhe-ai-docs.readthedocs.io/en/latest/",
   "records": [
     {
       "vendor": "OpenAI",
@@ -23,6 +26,15 @@
       "api_unit": "High-capacity shared pool + 10h/wk Skydive (Pro 20X)",
       "break_even_note": "At 120 daily coding tasks (~42.8M tokens/mo), raw API exceeds $232/mo; fixed pool saves 50%+ on long-horizon refactors",
       "reference_guide": "https://suzhe.ai/en/gpt-6-3-astra"
+    },
+    {
+      "vendor": "OpenAI",
+      "product": "ChatGPT Pro 50X (Heavy Multi-Agent Codex Persistent + Skydive)",
+      "category": "subscription",
+      "official_usd_month": 500,
+      "api_unit": "50X shared pool for parallel Codex Persistent agents & long-horizon Astra runs",
+      "break_even_note": "For power teams burning >300 daily coding/agent tasks (~107M+ tokens/mo), raw GPT-6.3 Astra API exceeds $580+/mo; Pro 50X caps variance",
+      "reference_guide": "https://suzhe.ai/en/chatgpt-pro-50x"
     },
     {
       "vendor": "Google",

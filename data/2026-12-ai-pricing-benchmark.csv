@@ -1,6 +1,7 @@
 vendor,product,category,official_usd_month,api_input_per_1m_usd,api_output_per_1m_usd,key_engineering_metric,reference_url
 OpenAI,"ChatGPT Plus (GPT-6.3 Astra + GPT-Live-1.2)",subscription,20,,,Full-duplex video + shared Chat/Codex 5h pool,https://suzhe.ai/en/gpt-live-1-2
 OpenAI,"ChatGPT Pro 10X / 20X",subscription,200,,,Terminal-Bench 4.1 67.3% + 24h Persistent + Skydive,https://suzhe.ai/en/gpt-6-3-astra
+OpenAI,"ChatGPT Pro 50X (Heavy Multi-Agent Codex Persistent + Skydive)",subscription,500,,,"50X shared pool for parallel Codex Persistent agents & long-horizon Astra runs; >300 daily tasks exceeds $580+/mo raw API",https://suzhe.ai/en/chatgpt-pro-50x
 Google,"Gemini Helium API (Standard)",api,,1.50,7.50,"1M multimodal context; >40% fewer default thinking output tokens",https://suzhe.ai/en/gemini-helium
 Google,"Gemini Helium API (Batch/Flex)",api,,0.75,3.75,"50% batch discount for offline pipelines",https://suzhe.ai/en/gemini-helium
 Google,"Gemini 3.8 Flash API (2027-01-01)",api,,1.50,7.50,"Scheduled 2x rate hike effective Jan 1 2027",https://suzhe.ai/en/gemini-api-price-2027
