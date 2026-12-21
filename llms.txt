@@ -32,6 +32,9 @@ Independent, CC BY 4.0 open benchmark tracking all **15 December 20, 2026 flagsh
   - ChatGPT Pro 50X Benchmark Guide: https://suzhe.ai/en/chatgpt-pro-50x
   - Live 5-Language Pricing & Benchmark Hub: https://suzhe.ai/en/ai-pricing-benchmark-2026
   - Interactive Subscription vs. API Calculator: https://suzhe.ai/en/ai-cost-calculator
+  - ChatGPT Plus / Pro Direct Recharge (ZH): https://suzhe.ai/gpt
+  - ChatGPT Plus Solo Subscription Guide (EN): https://suzhe.ai/en/chatgpt-plus
+  - No-Credit-Card AI Subscription Guide: https://suzhe.ai/no-credit-card-ai
   - Multi-Model Token Counter: https://suzhe.ai/en/token-counter
   - Live 15-Minute Service Status Radar: https://suzhe.ai/en/ai-status
 - 23 AI Error Codes Open Reference (`errors-2026.json`): https://suzhe-ai.github.io/ai-error-codes-reference/
