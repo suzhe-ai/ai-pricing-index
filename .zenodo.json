@@ -1,0 +1,64 @@
+{
+  "title": "Open AI Pricing & Uptime Benchmark Index (GPT-6, Claude 5, Gemini 4, Grok Build)",
+  "description": "Independent CC BY 4.0 machine-readable dataset and benchmark comparing 2026-2027 flagship AI subscriptions (ChatGPT Plus/Pro 10X/20X/50X, Google AI Pro/Ultra, Claude Pro/Max, X/Grok Build) against 15 flagship API models, including 272K context-cliff economics, 21.74% prompt-cache breakeven, and live 15-minute endpoint health telemetry.",
+  "license": "CC-BY-4.0",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "version": "2026.12.20",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "SuZhe AI Research",
+      "affiliation": "SuZhe AI (https://suzhe.ai)"
+    }
+  ],
+  "keywords": [
+    "AI pricing benchmark",
+    "LLM token economics",
+    "GPT-6.3 Astra",
+    "Claude 5",
+    "Gemini 4 Helium",
+    "Grok Build",
+    "ChatGPT Pro 50X",
+    "prompt caching",
+    "context cliff",
+    "MCP"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://suzhe-ai.github.io/ai-pricing-index/",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://suzhe.ai/en/ai-pricing-benchmark-2026",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://suzhe.ai/gpt",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://suzhe-ai-docs.readthedocs.io/en/latest/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://suzhe-ai.github.io/ai-subscription-billing-guide/",
+      "relation": "isReferencedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://suzhe-ai.github.io/ai-error-codes-reference/",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/suzhe-ai/ai-pricing-mcp",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}
