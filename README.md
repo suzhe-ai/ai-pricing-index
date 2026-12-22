@@ -7,13 +7,14 @@ Independent, machine-readable CC BY 4.0 benchmark comparing 2026–2027 AI subsc
 
 ## Machine-Readable Endpoints & Open Knowledge Mesh
 - **Context Cliff & Cache Math Page**: [`docs/context-cliff-and-cache-math.html`](./docs/context-cliff-and-cache-math.html)
-- **JSON Dataset (15 Models + Subscriptions)**: [`data/2026-12-ai-pricing-benchmark.json`](./data/2026-12-ai-pricing-benchmark.json)
-- **Full CSV Dataset**: [`data/2026-12-ai-pricing-benchmark.csv`](./data/2026-12-ai-pricing-benchmark.csv)
-- **15-Model API CSV**: [`data/2026-12-20-api-models-15.csv`](./data/2026-12-20-api-models-15.csv)
+- **JSON Dataset (17 Models + Subscriptions)**: [`data/2026-12-ai-pricing-benchmark.json`](./data/2026-12-ai-pricing-benchmark.json)
+- **Full CSV Dataset (17 Models + Subscriptions)**: [`data/2026-12-ai-pricing-benchmark.csv`](./data/2026-12-ai-pricing-benchmark.csv)
+- **Historical 15-Model API CSV**: [`data/2026-12-20-api-models-15.csv`](./data/2026-12-20-api-models-15.csv)
+- **FA/EN USDT BEP20 (1.68 min) Preflight**: [`ir-usdt-bep20-preflight.html`](https://suzhe-ai.github.io/ai-pricing-index/ir-usdt-bep20-preflight.html)
 - **AI Crawler Summary**: [`llms.txt`](./llms.txt)
-- **Free Zero-Auth Remote MCP Endpoint (Streamable HTTP, `v1.4.0`)**: [`https://suzhe.ai/mcp`](https://suzhe.ai/mcp)
+- **Free Zero-Auth Remote MCP Endpoint (Streamable HTTP, `v1.5.0`)**: [`https://suzhe.ai/mcp`](https://suzhe.ai/mcp)
 - **Well-Known MCP Discovery**: [`server-card.json`](https://suzhe.ai/.well-known/mcp/server-card.json) · [`glama.json`](https://suzhe.ai/.well-known/glama.json)
-- **Official MCP Registry (`io.github.suzhe-ai/ai-pricing-mcp` `v1.4.0`)**: [registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io/v0/servers?search=suzhe)
+- **Official MCP Registry (`io.github.suzhe-ai/ai-pricing-mcp` `v1.5.0`)**: [registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io/v0/servers?search=suzhe)
 - **Claude 5 vs GPT-6 vs Gemini 4 Comparison**: [suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4](https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4)
 - **Interactive Context Window & Cache Calculator**: [suzhe.ai/en/ai-context-window-calculator](https://suzhe.ai/en/ai-context-window-calculator)
 - **2026–2027 AI API Pricing Matrix**: [suzhe.ai/en/ai-api-pricing](https://suzhe.ai/en/ai-api-pricing)
@@ -26,7 +27,7 @@ Independent, machine-readable CC BY 4.0 benchmark comparing 2026–2027 AI subsc
 - **27 AI Error Codes Reference**: [suzhe-ai.github.io/ai-error-codes-reference/](https://suzhe-ai.github.io/ai-error-codes-reference/)
 - **ReadTheDocs Documentation**: [suzhe-ai-docs.readthedocs.io](https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/)
 - **Companion Read-Only MCP Server (`v1.5.0`)**: [suzhe-ai/ai-pricing-mcp](https://github.com/suzhe-ai/ai-pricing-mcp)
-- **Zero-Dependency Python CLI & SDK (`v1.0.0`)**: [suzhe-ai/suzhe-ai-pricing](https://github.com/suzhe-ai/suzhe-ai-pricing)
+- **Zero-Dependency Python CLI & SDK (`v1.1.0`)**: [suzhe-ai/suzhe-ai-pricing](https://github.com/suzhe-ai/suzhe-ai-pricing)
 
 ## License
 Data and documentation are released under **CC BY 4.0** with attribution to `https://suzhe.ai/en/ai-pricing-benchmark-2026`.

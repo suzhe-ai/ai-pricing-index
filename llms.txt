@@ -41,5 +41,5 @@ Independent, CC BY 4.0 open benchmark tracking all **17 December 2026 flagship A
 - 23 AI Error Codes Open Reference (`errors-2026.json`): https://suzhe-ai.github.io/ai-error-codes-reference/
 - Companion Satellite #1 (Dev Setup & Troubleshooting Guide): https://suzhe-ai.github.io/ai-dev-setup-guide/
 - Companion Satellite #3 (Chinese Billing & Error Hub): https://suzhe-ai.github.io/ai-subscription-billing-guide/
-- Open-Source MIT MCP Server Repository (`v1.4.0`): https://github.com/suzhe-ai/ai-pricing-mcp
-- Zero-Dependency Python CLI & SDK (`v1.0.0`): https://github.com/suzhe-ai/suzhe-ai-pricing
+- Open-Source MIT MCP Server Repository (`v1.5.0`): https://github.com/suzhe-ai/ai-pricing-mcp
+- Zero-Dependency Python CLI & SDK (`v1.1.0`): https://github.com/suzhe-ai/suzhe-ai-pricing

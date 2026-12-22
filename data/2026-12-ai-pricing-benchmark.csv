@@ -7,6 +7,8 @@ OpenAI,"GPT-6.2 Sol API",api,,2.00,10.00,"Balanced GPT-6 reasoning & coding API"
 OpenAI,"GPT-6.1 Terra API",api,,1.00,5.00,"High-throughput mid-tier GPT-6 API",https://suzhe.ai/en/ai-api-pricing,1.00,0.10,1.00,5.00,,,,1.00,1.00,
 OpenAI,"GPT-6 Luna API",api,,0.10,0.50,"Ultra-low-cost routing & classification tier",https://suzhe.ai/en/ai-api-pricing,0.10,0.01,1.00,0.50,,,,1.00,1.00,
 OpenAI,"GPT-Live-1.2 API",api,,5.00,20.00,"Full-duplex realtime multimodal audio/video API",https://suzhe.ai/en/gpt-live-1-2,5.00,0.50,1.00,20.00,,,,1.00,1.00,
+Anthropic,"Claude Opus 5.6 API",api,,4.00,20.00,"AA v5.1 65 + Holiday 2x (Dec 21-Jan 3) + 1.25x cache write (21.74% breakeven) + 1.1x US geo",https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/,4.00,0.40,1.25,20.00,,,,1.10,1.00,
+Anthropic,"Claude Sonnet 5.6 API",api,,2.00,10.00,"Free-tier default + mandatory thinking + 1.25x cache write (21.74% breakeven) + 1.1x US geo",https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/,2.00,0.20,1.25,10.00,,,,1.10,1.00,
 Anthropic,"Claude Fable 5.2 (Mythos 5.2) API",api,,8.00,40.00,"1.25x cache write (21.74% breakeven) + 1.1x US inference_geo",https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4,8.00,0.80,1.25,40.00,,,,1.10,1.00,
 Anthropic,"Claude Opus 5.5 API",api,,4.00,20.00,"-73% vs Opus 4.5; 1.25x cache write (21.74% breakeven) + 1.1x US geo",https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4,4.00,0.40,1.25,20.00,,,,1.10,1.00,
 Anthropic,"Claude Sonnet 5.5 API",api,,2.00,10.00,"-33% vs Sonnet 4.5; 1.25x cache write (21.74% breakeven) + 1.1x US geo",https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4,2.00,0.20,1.25,10.00,,,,1.10,1.00,

@@ -1,10 +1,10 @@
 {
   "title": "Open AI Pricing & Uptime Benchmark Index (GPT-6, Claude 5, Gemini 4, Grok Build)",
-  "description": "Independent CC BY 4.0 machine-readable dataset and benchmark comparing 2026-2027 flagship AI subscriptions (ChatGPT Plus/Pro 10X/20X/50X, Google AI Pro/Ultra, Claude Pro/Max, X/Grok Build) against 15 flagship API models, including 272K context-cliff economics, 21.74% prompt-cache breakeven, and live 15-minute endpoint health telemetry.",
+  "description": "Independent CC BY 4.0 machine-readable dataset and benchmark comparing 2026-2027 flagship AI subscriptions (ChatGPT Plus/Pro 10X/20X/50X, Google AI Pro/Ultra, Claude Pro/Max, X/Grok Build) against 17 flagship API models (including Claude Opus 5.6, Claude Sonnet 5.6, and GPT-6.3 Astra 272K context-cliff economics), 21.74% prompt-cache breakeven, and live 15-minute endpoint health telemetry.",
   "license": "CC-BY-4.0",
   "upload_type": "dataset",
   "access_right": "open",
-  "version": "2026.12.20",
+  "version": "2026.12.22",
   "language": "eng",
   "creators": [
     {
@@ -16,6 +16,9 @@
     "AI pricing benchmark",
     "LLM token economics",
     "GPT-6.3 Astra",
+    "272K context cliff",
+    "Claude Opus 5.6",
+    "Claude Sonnet 5.6",
     "Claude 5",
     "Gemini 4 Helium",
     "Grok Build",
