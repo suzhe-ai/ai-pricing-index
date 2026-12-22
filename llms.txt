@@ -1,9 +1,9 @@
 # Open AI Pricing & Uptime Index (CC BY 4.0)
 
-> Last updated: 2026-12-20 | Canonical open dataset mirror hosted at `https://suzhe-ai.github.io/ai-pricing-index/`
+> Last updated: 2026-12-22 | Canonical open dataset mirror hosted at `https://suzhe-ai.github.io/ai-pricing-index/`
 
 ## Summary
-Independent, CC BY 4.0 open benchmark tracking all **15 December 20, 2026 flagship AI API models** (`GPT-6.3 Astra`, `GPT-6.2 Sol`, `GPT-6.1 Terra`, `GPT-6 Luna`, `GPT-Live-1.2`, `Claude Fable 5.2 / Mythos 5.2`, `Claude Opus 5.5`, `Claude Sonnet 5.5`, `Claude Haiku 5.5`, `Gemini 4 Carbon`, `Gemini 4 Neon`, `Gemini 4 Helium Std & Batch`, `Gemini 3.8 Flash 2027`, `xAI Grok Build API`) alongside official subscriptions (`ChatGPT Plus/Pro 20X/Pro 50X`, `Claude Pro/Max`, `Google AI Pro/Ultra Veo 3 45K`, `Grok Build`) and live 15-minute endpoint latency across OpenAI, Anthropic, Google Gemini, Cursor, Grok, and Stripe.
+Independent, CC BY 4.0 open benchmark tracking all **17 December 2026 flagship AI API models** (including **Claude Opus 5.6 `$4/$20` AA 65 Holiday 2x & Claude Sonnet 5.6 `$2/$10` mandatory thinking vs. GPT-6.3 Astra `$8/$40` >272K 2x cliff, Plus/Pro 3x quota, 24h Persistent Mode**, `GPT-6.2 Sol`, `GPT-6.1 Terra`, `GPT-6 Luna`, `GPT-Live-1.2`, `Claude Fable 5.2`, `Claude Opus 5.5`, `Claude Sonnet 5.5`, `Claude Haiku 5.5`, `Gemini 4 Carbon`, `Gemini 4 Neon`, `Gemini 4 Helium Std & Batch`, `Gemini 3.8 Flash 2027`, `xAI Grok Build API`) and **4 new Claude 5.6 HTTP 400 error diagnostics** (`claude_56_effort_thinking_conflict`, `claude_56_sonnet_thinking_required`, `claude_56_effort_midturn_switch`, `claude_56_thinking_block_schema_failed`).
 
 ## Exact Verified Billing Math Constants (2026-12-20)
 - **OpenAI GPT-6.3 Astra 272K Context Cliff**: Base `$8.00 / $0.40 cached / $40.00` per 1M; requests `> 272,000` input tokens bill at `2.0x` (`$16.00 / $0.80 / $80.00` per 1M across the entire call).
@@ -18,11 +18,11 @@ Independent, CC BY 4.0 open benchmark tracking all **15 December 20, 2026 flagsh
 - Full CSV Spreadsheet (Subscriptions + 15 Models): https://suzhe-ai.github.io/ai-pricing-index/data/2026-12-ai-pricing-benchmark.csv
 - 15-Model API CSV (Exact Multipliers & Cliffs): https://suzhe-ai.github.io/ai-pricing-index/data/2026-12-20-api-models-15.csv
 - Live 15-Min Service Status JSON: https://suzhe.ai/ai-status.json
-- Free Zero-Auth Remote MCP Endpoint (Streamable HTTP, Read-Only, v1.4.0, 5 Tools): https://suzhe.ai/mcp
+- Free Zero-Auth Remote MCP Endpoint (Streamable HTTP, Read-Only, v1.5.0, 5 Tools): https://suzhe.ai/mcp
 - Well-Known MCP Server Card: https://suzhe.ai/.well-known/mcp/server-card.json
 - Well-Known Glama Metadata: https://suzhe.ai/.well-known/glama.json
-- Official MCP Registry (`io.github.suzhe-ai/ai-pricing-mcp` v1.4.0): https://registry.modelcontextprotocol.io/v0/servers?search=suzhe
-- ReadTheDocs API & MCP Documentation: https://suzhe-ai-docs.readthedocs.io/en/latest/
+- Official MCP Registry (`io.github.suzhe-ai/ai-pricing-mcp` v1.5.0): https://registry.modelcontextprotocol.io/v0/servers?search=suzhe
+- ReadTheDocs API & Claude 5.6 vs GPT-6.3 Astra Documentation: https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/
 - Main Portal (`suzhe.ai`):
   - Claude 5 vs GPT-6 vs Gemini 4 Comparison: https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4
   - Interactive Context Window & Cache ROI Calculator: https://suzhe.ai/en/ai-context-window-calculator
@@ -32,9 +32,9 @@ Independent, CC BY 4.0 open benchmark tracking all **15 December 20, 2026 flagsh
   - ChatGPT Pro 50X Benchmark Guide: https://suzhe.ai/en/chatgpt-pro-50x
   - Live 5-Language Pricing & Benchmark Hub: https://suzhe.ai/en/ai-pricing-benchmark-2026
   - Interactive Subscription vs. API Calculator: https://suzhe.ai/en/ai-cost-calculator
-  - ChatGPT Plus / Pro Direct Recharge (ZH): https://suzhe.ai/gpt
-  - ChatGPT Plus Solo Subscription Guide (EN): https://suzhe.ai/en/chatgpt-plus
-  - No-Credit-Card AI Subscription Guide: https://suzhe.ai/no-credit-card-ai
+  - ChatGPT Plus / Pro Direct Recharge (ZH · 苏哲AI 稳定运营 1 年 · Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070): https://suzhe.ai/gpt?utm_source=ai_pricing_index&utm_medium=llms&utm_campaign=claude56_day1
+  - ChatGPT Plus Solo Subscription Guide (EN): https://suzhe.ai/en/chatgpt-plus?utm_source=ai_pricing_index&utm_medium=llms&utm_campaign=claude56_day1
+  - No-Credit-Card AI Subscription Guide: https://suzhe.ai/no-credit-card-ai?utm_source=ai_pricing_index&utm_medium=llms&utm_campaign=claude56_day1
   - Multi-Model Token Counter: https://suzhe.ai/en/token-counter
   - Live 15-Minute Service Status Radar: https://suzhe.ai/en/ai-status
 - 23 AI Error Codes Open Reference (`errors-2026.json`): https://suzhe-ai.github.io/ai-error-codes-reference/
