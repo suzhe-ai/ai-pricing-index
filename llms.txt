@@ -14,6 +14,7 @@ Independent, CC BY 4.0 open benchmark tracking all **17 December 2026 flagship A
 
 ## Machine-Readable Endpoints & Verified Knowledge Mesh
 - Context Cliff & Prompt Cache Math Guide: https://suzhe-ai.github.io/ai-pricing-index/docs/context-cliff-and-cache-math.html
+- Bilingual FA/EN Claude Opus 5.6 vs GPT-6.3 Astra & Nobitex/Arzplus USDT BEP20 (BSC) Preflight: https://suzhe-ai.github.io/ai-pricing-index/ir-usdt-bep20-preflight.html
 - JSON Dataset (15 Models + Subscriptions): https://suzhe-ai.github.io/ai-pricing-index/data/2026-12-ai-pricing-benchmark.json
 - Full CSV Spreadsheet (Subscriptions + 15 Models): https://suzhe-ai.github.io/ai-pricing-index/data/2026-12-ai-pricing-benchmark.csv
 - 15-Model API CSV (Exact Multipliers & Cliffs): https://suzhe-ai.github.io/ai-pricing-index/data/2026-12-20-api-models-15.csv
