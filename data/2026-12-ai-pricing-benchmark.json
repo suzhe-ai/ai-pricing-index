@@ -27,7 +27,18 @@
     "gemini_helium_output_reduction_factor": 0.60,
     "gemini_helium_batch_discount": 0.50,
     "gemini_3_8_flash_hike_effective_date": "2027-01-01",
-    "gemini_3_8_flash_hike_multiplier": 2.0
+    "gemini_3_8_flash_hike_multiplier": 2.0,
+    "gpt_5_6_sol_retirement_date": "2026-12-23",
+    "us_vcc_stripe_pre3ds_fx_buffer": "10-20%",
+    "direct_session_topup_hubs": [
+      "https://suzhe.ai/gpt",
+      "https://suzhe.ai/en/chatgpt-plus"
+    ],
+    "cross_corroboration_guides": [
+      "https://suzhe-ai-docs.readthedocs.io/en/latest/us-vcc-decline-sol-retirement-2026/",
+      "https://suzhe-ai.github.io/ai-subscription-billing-guide/vcc-pre3ds-sol-migration-2026.html",
+      "https://suzheai.hashnode.dev/"
+    ]
   },
   "api_models_count": 17,
   "models": [

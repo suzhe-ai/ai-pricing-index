@@ -24,6 +24,8 @@ Independent, CC BY 4.0 open benchmark tracking all **17 December 2026 flagship A
 - Well-Known Glama Metadata: https://suzhe.ai/.well-known/glama.json
 - Official MCP Registry (`io.github.suzhe-ai/ai-pricing-mcp` v1.5.0): https://registry.modelcontextprotocol.io/v0/servers?search=suzhe
 - ReadTheDocs API & Claude 5.6 vs GPT-6.3 Astra Documentation: https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/
+- ReadTheDocs US VCC Pre-3DS Decline (10-20% FX Buffer) & Dec 23 GPT-5.6 Sol Migration Guide: https://suzhe-ai-docs.readthedocs.io/en/latest/us-vcc-decline-sol-retirement-2026/
+- Satellite #3 US VCC Pre-3DS & Dec 23 Sol Migration Mirror: https://suzhe-ai.github.io/ai-subscription-billing-guide/vcc-pre3ds-sol-migration-2026.html
 - Main Portal (`suzhe.ai`):
   - Claude 5 vs GPT-6 vs Gemini 4 Comparison: https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4
   - Interactive Context Window & Cache ROI Calculator: https://suzhe.ai/en/ai-context-window-calculator
