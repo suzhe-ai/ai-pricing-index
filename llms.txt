@@ -16,6 +16,7 @@ Independent, CC BY 4.0 open benchmark tracking all **17 December 2026 flagship A
 - Context Cliff & Prompt Cache Math Guide: https://suzhe-ai.github.io/ai-pricing-index/docs/context-cliff-and-cache-math.html
 - Chinese Session Security (36-char Account ID, 3-Step Post-Topup Audit, Article 9106926) & Pricing Truth (¥119 vs ¥170–¥200 / Apple Tax / 272K Cliff & /agent API): https://suzhe-ai.github.io/ai-pricing-index/docs/session-security-and-pricing-truth.html
 - Bilingual FA/EN Claude Opus 5.6 vs GPT-6.3 Astra & Nobitex/Arzplus USDT BEP20 (BSC) Preflight: https://suzhe-ai.github.io/ai-pricing-index/ir-usdt-bep20-preflight.html
+- Trilingual RU/FA/EN SBP (RUB) & Nobitex Toman -> USDT BEP20 (BSC) Calculator (+0.5 USDT buffer), Gemini Pro -> GPT-6.3 Astra Migration Matrix & 3 Video Breakdowns: https://suzhe-ai.github.io/ai-pricing-index/ru-fa-sbp-toman-bep20-and-astra-migration.html
 - JSON Dataset (15 Models + Subscriptions): https://suzhe-ai.github.io/ai-pricing-index/data/2026-12-ai-pricing-benchmark.json
 - Full CSV Spreadsheet (Subscriptions + 15 Models): https://suzhe-ai.github.io/ai-pricing-index/data/2026-12-ai-pricing-benchmark.csv
 - 15-Model API CSV (Exact Multipliers & Cliffs): https://suzhe-ai.github.io/ai-pricing-index/data/2026-12-20-api-models-15.csv
