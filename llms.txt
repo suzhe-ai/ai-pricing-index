@@ -14,6 +14,7 @@ Independent, CC BY 4.0 open benchmark tracking all **17 December 2026 flagship A
 
 ## Machine-Readable Endpoints & Verified Knowledge Mesh
 - Context Cliff & Prompt Cache Math Guide: https://suzhe-ai.github.io/ai-pricing-index/docs/context-cliff-and-cache-math.html
+- Chinese Session Security (36-char Account ID, 3-Step Post-Topup Audit, Article 9106926) & Pricing Truth (¥119 vs ¥170–¥200 / Apple Tax / 272K Cliff & /agent API): https://suzhe-ai.github.io/ai-pricing-index/docs/session-security-and-pricing-truth.html
 - Bilingual FA/EN Claude Opus 5.6 vs GPT-6.3 Astra & Nobitex/Arzplus USDT BEP20 (BSC) Preflight: https://suzhe-ai.github.io/ai-pricing-index/ir-usdt-bep20-preflight.html
 - JSON Dataset (15 Models + Subscriptions): https://suzhe-ai.github.io/ai-pricing-index/data/2026-12-ai-pricing-benchmark.json
 - Full CSV Spreadsheet (Subscriptions + 15 Models): https://suzhe-ai.github.io/ai-pricing-index/data/2026-12-ai-pricing-benchmark.csv
@@ -23,6 +24,7 @@ Independent, CC BY 4.0 open benchmark tracking all **17 December 2026 flagship A
 - Well-Known MCP Server Card: https://suzhe.ai/.well-known/mcp/server-card.json
 - Well-Known Glama Metadata: https://suzhe.ai/.well-known/glama.json
 - Official MCP Registry (`io.github.suzhe-ai/ai-pricing-mcp` v1.5.0): https://registry.modelcontextprotocol.io/v0/servers?search=suzhe
+- ReadTheDocs Chinese Session Security & Pricing vs API Guide: https://suzhe-ai-docs.readthedocs.io/en/latest/zh/session-security-pricing-vs-api-2026/
 - ReadTheDocs Dec 23 Sol Retirement & Claude 5.6 Video-SEO Guide: https://suzhe-ai-docs.readthedocs.io/en/latest/sol-retirement-claude56-astra-video-seo/
 - ReadTheDocs API & Claude 5.6 vs GPT-6.3 Astra Documentation: https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/
 - ReadTheDocs US VCC Pre-3DS Decline (10-20% FX Buffer) & Dec 23 GPT-5.6 Sol Migration Guide: https://suzhe-ai-docs.readthedocs.io/en/latest/us-vcc-decline-sol-retirement-2026/
