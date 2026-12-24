@@ -118,7 +118,9 @@
         <a href="#uptime">Live Status</a>
         <a href="#cite">Remote MCP v1.5.0</a>
         <a href="https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4">Claude 5 vs GPT-6 vs Gemini 4 ↗</a>
-        <a href="https://suzhe.ai/en/ai-pricing-benchmark-2026">Full 5-Language Report ↗</a>
+        <a href="https://suzhe.ai/gpt?utm_source=ai_pricing_index&utm_medium=nav&utm_campaign=wo_20261224">/gpt Direct ↗</a>
+        <a href="https://suzhe.ai/agent?utm_source=ai_pricing_index&utm_medium=nav&utm_campaign=wo_20261224">/agent API ↗</a>
+        <a href="https://suzhe.ai/mcp">https://suzhe.ai/mcp ↗</a>
       </nav>
     </div>
   </header>
@@ -147,6 +149,28 @@
           <div class="kpi"><div class="kpi-label">GPT-6.3 Astra Cliff</div><div class="kpi-val">&gt;272K → 2×</div><div class="kpi-sub">$8/$40 jumps to $16/$80 · Plus/Pro 3× quota · 24h Persistent</div></div>
           <div class="kpi"><div class="kpi-label">Claude 5.6 Cache Floor</div><div class="kpi-val">21.74%</div><div class="kpi-sub">1.25× write vs 0.10× read (5/23) · +1.1× US geo</div></div>
           <div class="kpi"><div class="kpi-label">Zero-Auth Remote MCP</div><div class="kpi-val">v1.5.0</div><div class="kpi-sub">5 tools · 17 models · 27 errors · 15-min telemetry</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="answer-first-triage">
+      <div class="wrap">
+        <h2>How Do You Fix RU/IR BEP20 Timeouts, Codex 429, 272K 2x Cliff, Claude 5.6 429, and HK/TW Card Declines?</h2>
+        <p class="sub"><strong>Direct Answer (2026-12-24 · SuZhe AI 1-Year Stable Operation):</strong> Lock USDT withdrawals to <code>BSC/BEP20 (0x...)</code> with <code>+0.5 USDT</code> buffer (~1.68 min confirm), unset <code>OPENAI_API_KEY</code> for Codex 429, and cap GPT-6.3 Astra <code>&gt;272K</code> 2x cliffs or Claude 5.6 <code>429</code> spikes via <a href="https://suzhe.ai/gpt?utm_source=ai_pricing_index&utm_medium=top_af&utm_campaign=wo_20261224">/gpt</a>, <a href="https://suzhe.ai/no-credit-card-ai?utm_source=ai_pricing_index&utm_medium=top_af&utm_campaign=wo_20261224">/no-credit-card-ai</a> (港台无外币卡), <a href="https://suzhe.ai/ru/chatgpt-russia-payment?utm_source=ai_pricing_index&utm_medium=top_af&utm_campaign=wo_20261224">/ru/</a>, <a href="https://suzhe.ai/agent?utm_source=ai_pricing_index&utm_medium=top_af&utm_campaign=wo_20261224">/agent</a> REST API, and <a href="https://suzhe.ai/mcp">https://suzhe.ai/mcp</a>.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Long-Tail Query / Error</th><th>Root Cause</th><th>Answer-First Solution</th><th>Canonical Exit</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>RU СБП / IR Nobitex USDT BEP20</strong></td><td>TRC20/TON mismatch or withdrawal fee short-pay</td><td>Select <code>BSC/BEP20 (0x...)</code> + <code>+0.5 USDT</code> buffer (~1.68 min confirm)</td><td><a href="https://suzhe.ai/ru/chatgpt-russia-payment?utm_source=ai_pricing_index&utm_medium=top_tbl&utm_campaign=wo_20261224">/ru/chatgpt-russia-payment ↗</a></td></tr>
+              <tr><td><strong>Codex CLI <code>429 insufficient_quota</code></strong></td><td>Exported <code>OPENAI_API_KEY</code> overrides Plus/Pro OAuth</td><td>Run <code>unset OPENAI_API_KEY</code> and re-auth OAuth session</td><td><a href="https://suzhe.ai/gpt?utm_source=ai_pricing_index&utm_medium=top_tbl&utm_campaign=wo_20261224">/gpt Direct ↗</a></td></tr>
+              <tr><td><strong>GPT-6.3 Astra <code>&gt;272K</code> 2x Cliff</strong></td><td>API rate doubles from <code>$8/$40</code> to <code>$16/$80</code> past 272K input</td><td>Compact context or cap via Pro 10X (¥675) / 20X (¥1,070) / 50X (¥3,200)</td><td><a href="https://suzhe.ai/gpt?utm_source=ai_pricing_index&utm_medium=top_tbl&utm_campaign=wo_20261224">/gpt Pro Tiers ↗</a></td></tr>
+              <tr><td><strong>Claude 5.6 <code>429 ramp_limit_exceeded</code></strong></td><td>Fast Mode <code>2.5x</code> burst spikes exceed per-minute ramp step</td><td>Pace ramp or offload 24h Codex loops to Pro 20X; inspect via MCP</td><td><a href="https://suzhe.ai/mcp">https://suzhe.ai/mcp ↗</a></td></tr>
+              <tr><td><strong>港台无外币卡 (HK/TW Cardless)</strong></td><td>Local HK/TW bank cards fail Stripe recurring AI MCC checks</td><td>1–3 min passwordless Session top-up (Plus ¥119 · Article 9106926 kept)</td><td><a href="https://suzhe.ai/no-credit-card-ai?utm_source=ai_pricing_index&utm_medium=top_tbl&utm_campaign=wo_20261224">/no-credit-card-ai ↗</a></td></tr>
+              <tr><td><strong>White-Label <code>/agent</code> REST API</strong></td><td>Gray-market resellers charge 15–40% markup with branding</td><td>¥29.99 permanent: Plus ¥115 / Pro 10X ¥650 / 20X ¥1,050 + zero-brand UI</td><td><a href="https://suzhe.ai/agent?utm_source=ai_pricing_index&utm_medium=top_tbl&utm_campaign=wo_20261224">/agent API ↗</a></td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -538,6 +562,8 @@ cd ai-pricing-mcp &amp;&amp; node bin/server.mjs</pre>
         <a href="https://suzhe.ai/en/ai-status">Live Status Radar</a>
         <a href="https://suzhe.ai/en/ai-cost-calculator">Cost Calculator</a>
         <a href="https://suzhe.ai/gpt?utm_source=ai_pricing_index&utm_medium=footer&utm_campaign=sol_claude56_20261223">ChatGPT Direct Recharge (/gpt · Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070)</a>
+        <a href="https://suzhe.ai/no-credit-card-ai?utm_source=ai_pricing_index&utm_medium=footer&utm_campaign=wo_20261224">无外币卡开通 (/no-credit-card-ai)</a>
+        <a href="https://suzhe.ai/ru/chatgpt-russia-payment?utm_source=ai_pricing_index&utm_medium=footer&utm_campaign=wo_20261224">RU СБП Payment (/ru/chatgpt-russia-payment)</a>
         <a href="https://suzhe.ai/agent?utm_source=ai_pricing_index&utm_medium=footer&utm_campaign=sol_claude56_20261223">Permanent Agent &amp; White-Label API (/agent · ¥29.99)</a>
         <a href="https://suzhe-ai.github.io/ai-error-codes-reference/">27 Error Codes Reference</a>
         <a href="https://suzhe-ai.github.io/ai-dev-setup-guide/">Dev Setup Guide</a>
