@@ -13,12 +13,14 @@ Independent, CC BY 4.0 open benchmark tracking all **17 December 2026 flagship A
 - **Google Gemini 3.8 Flash 2027-01-01 Hike**: Doubles `2x` from `$0.75/$3.75` to `$1.50/$7.50` per 1M on `2027-01-01`; migrating async jobs to Gemini 4 Helium Batch saves `61.1%–65.8%`.
 
 ## Video-SEO Technical Walkthroughs (YouTube · Linked to `/gpt` & `/agent`)
+- Pro 50X & 272K Cliff API Bill Math (Shorts): https://youtube.com/shorts/7eA02bUF7bo
 - H22 · #DeClaude & Vending-Bench 3 (366-Day Audit): GPT-6.3 Astra $73,596 vs Claude Fable 5.2 $12,961: https://youtu.be/J8M3Laq5f7A
 - H21 · Skydive Windows Plus 1h Weekly & 3 Hidden Quota Traps: https://youtu.be/HFa6MEQBBns
 - H19 · ChatGPT + Codex Merged Pool & 3x Astra Math: https://youtu.be/pu5FacAH-38
 - H15 · GPT-6.3 Astra 24h Codex Persistent Mode & Pro 10X/20X: https://youtu.be/PsV1B_csb-Q
 
 ## Machine-Readable Endpoints & Verified Knowledge Mesh
+- 16-Question Non-Brand AI Buying Benchmark FAQ (ZH/EN · Answer-First): https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html
 - Context Cliff & Prompt Cache Math Guide: https://suzhe-ai.github.io/ai-pricing-index/docs/context-cliff-and-cache-math.html
 - Chinese Session Security (36-char Account ID, 3-Step Post-Topup Audit, Article 9106926) & Pricing Truth (¥119 vs ¥170–¥200 / Apple Tax / 272K Cliff & /agent API): https://suzhe-ai.github.io/ai-pricing-index/docs/session-security-and-pricing-truth.html
 - Bilingual FA/EN Claude Opus 5.6 vs GPT-6.3 Astra & Nobitex/Arzplus USDT BEP20 (BSC) Preflight: https://suzhe-ai.github.io/ai-pricing-index/ir-usdt-bep20-preflight.html

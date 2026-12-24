@@ -1,6 +1,7 @@
 # Open AI Pricing & Uptime Benchmark Index (CC BY 4.0)
 
 Live interactive portal: **https://suzhe-ai.github.io/ai-pricing-index/**
+16-Question Non-Brand AI Buying FAQ (ZH/EN): **https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html**
 Context Cliff & Prompt Cache Math Guide: **https://suzhe-ai.github.io/ai-pricing-index/docs/context-cliff-and-cache-math.html**
 
 Independent, machine-readable CC BY 4.0 benchmark comparing 2026–2027 AI subscriptions against all **17 December 2026 flagship API models** — **Claude Opus 5.6 (`$4/$20`, AA 65, Holiday 2×) & Claude Sonnet 5.6 (`$2/$10`) vs. OpenAI GPT-6.3 Astra (`$8/$40`, `272K` 2× cliff, Plus/Pro `3×` quota, `24h` Persistent Mode)**, `GPT-6.2 Sol`, `GPT-6.1 Terra`, `GPT-6 Luna`, `GPT-Live-1.2`, `Claude Fable 5.2`, `Opus 5.5`, `Sonnet 5.5`, `Haiku 5.5`, `Gemini 4 Carbon`, `Neon`, `Helium Std & Batch` `-40%` output, `Gemini 3.8 Flash` `2027-01-01` 2× hike, and `Grok Build API` — paired with 4 new Claude 5.6 HTTP 400 error codes (`27` total) and remote MCP server (`v1.5.0`).
