@@ -1,6 +1,7 @@
 {
   "dataset": "Open AI Pricing & Uptime Benchmark Index",
-  "version": "2026-12-23",
+  "version": "2026-12-24",
+  "dateModified": "2026-12-24",
   "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
   "canonical_source": "https://suzhe.ai/en/ai-pricing-benchmark-2026",
   "api_pricing_matrix": "https://suzhe.ai/en/ai-api-pricing",
@@ -30,11 +31,23 @@
     "gemini_3_8_flash_hike_multiplier": 2.0,
     "gpt_5_6_sol_retirement_date": "2026-12-23",
     "us_vcc_stripe_pre3ds_fx_buffer": "10-20%",
+    "sbp_toman_bep20_fee_buffer_usdt": 0.5,
+    "bep20_bsc_confirm_minutes": 1.68,
     "direct_session_topup_hubs": [
       "https://suzhe.ai/gpt",
+      "https://suzhe.ai/no-credit-card-ai",
       "https://suzhe.ai/agent"
     ],
     "reseller_api_hub": "https://suzhe.ai/agent",
+    "agent_wholesale_cny": {
+      "permanent_membership": 29.99,
+      "chatgpt_plus": 115,
+      "chatgpt_pro_10x": 650,
+      "chatgpt_pro_20x": 1050,
+      "chatgpt_pro_50x": 3150,
+      "zero_brand_activation_page": true,
+      "rest_api_auto_delivery": true
+    },
     "sol_retirement_and_claude56_migration": {
       "retired_model": "GPT-5.6 Sol",
       "retirement_date": "2026-12-23",
