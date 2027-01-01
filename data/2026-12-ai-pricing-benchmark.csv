@@ -17,7 +17,7 @@ Google,"Gemini 4 Carbon API",api,,4.00,20.00,"Flagship Gemini 4 multimodal reaso
 Google,"Gemini 4 Neon API",api,,3.00,15.00,"Balanced Gemini 4 coding & multimodal vision",https://suzhe.ai/en/ai-api-pricing,3.00,0.30,1.00,15.00,,,,1.00,1.00,
 Google,"Gemini 4 Helium API (Standard)",api,,1.50,7.50,"1M multimodal context; >40% fewer default thinking output tokens (0.60x)",https://suzhe.ai/en/gemini-helium,1.50,0.15,1.00,7.50,,,,1.00,0.60,
 Google,"Gemini 4 Helium API (Flex/Batch)",api,,0.75,3.75,"50% batch discount + 0.60x output tokens for offline pipelines",https://suzhe.ai/en/gemini-helium,0.75,0.075,1.00,3.75,,,,1.00,0.60,
-Google,"Gemini 3.8 Flash API",api,,0.75,3.75,"Scheduled 2x rate hike to $1.50/$7.50 effective 2027-01-01",https://suzhe.ai/en/gemini-api-price-2027,0.75,0.075,1.00,3.75,,,,1.00,1.00,"$1.50/$7.50 (2x on 2027-01-01)"
+Google,"Gemini 3.8 Flash API",api,,1.50,7.50,"2x rate hike active since 2027-01-01 ($1.50 in / $7.50 out incl. Thinking / $1.00 cache storage per 1M/hr)",https://suzhe.ai/en/gemini-api-price-2027,1.50,0.15,1.00,7.50,,,,1.00,1.00,"$1.50/$7.50 + $1.00 cache (active 2027-01-01)"
 xAI,"Grok Build API",api,,3.00,15.00,"Coding & agentic xAI build API tier",https://suzhe.ai/en/grok-build-cursor,3.00,0.30,1.00,15.00,,,,1.00,1.00,
 Google,"Google AI Ultra / Veo 3 45K (Flow AI)",video,249.99,,,"45,000 monthly Flow AI video credits",https://suzhe.ai/en/veo3-google-flow,,,,,,,,,,
 Anthropic,"Claude Pro / Max 5X-20X",subscription,100,,,"Capped spend for multi-file Claude Code CLI sessions",https://suzhe.ai/en/codex-vs-claude-code-cursor,,,,,,,,,,
